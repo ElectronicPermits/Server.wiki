@@ -44,6 +44,9 @@ Optional:
 ### PATCH/PUT /violations/id (Update)
 
 ## Managing Permits
+### GET /permits (View)
++ id (beacon\_id)
+
 ### POST /permits (Creation)
 + service\_type (name) (REQUIRED)
 + permitable (REQUIRED)
@@ -72,13 +75,81 @@ Optional:
     + training\_completion\_date
     + permit\_expiration\_date
 
+## Managing Vehicles
 ### POST /vehicles (Creation)
 + vehicle
     + make
     + model
     + license\_plate
 
-### PATCH /vehicles (Update)
+### GET /vehicles/:license\_plate (View)
+
+### PATCH /vehicles/:license\_plate (Update)
++ vehicle
+    + make
+    + model
+    + license\_plate
+
+## Managing Companies
+### POST /companies (Creation)
++ company
+    + name (unique)
++ address (Optional)
+
+### GET /companies/:name (View)
+
+### PATCH /companies/:name (Update)
++ company
+    + name
++ person
+    + action (add|remove)
+    + person (id)
+
+## Managing People
+### POST /people (Creation)
++ person
+    + first\_name
+    + last\_name
++ address
+    + address
+
+### GET /people/:id (View)
+
+### PATCH /people/:id (Update)
++ person
+    + first\_name
+    + last\_name
++ vehicle (optional)
+    + action: (add|remove)
+    + license\_plate
++ address (optional)
+    + line1
+    + line2
+    + city
+    + state
+    + zipcode
+
+#### Update/Add address
+See updating people and companies
+
+#### Add/Remove vehicle to person
+See updating people
+
+#### Add/Remove person to company
+See updating company
+
+## Managing Service Types
+### GET /service\_types/:name (View)
+
+### POST /service\_types (Creation)
++ service\_type
+    + name
+    + description
+
+### DELETE /service\_types/:name (deletion)
+
 
 # Notes
-Consumer id should be anonymized! All data is public information!
+Consumer id should be anonymized! All data is public information! UUID?
+
+I need to add code examples
